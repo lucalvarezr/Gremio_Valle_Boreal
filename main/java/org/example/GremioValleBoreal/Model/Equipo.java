@@ -61,7 +61,7 @@ public class Equipo {
 
     public void setRangoMision(String rangoMision) {
         if(rangoMision == null || rangoMision.isBlank()){
-            throw new IllegalArgumentException("El nombre del equipo no puede estar vacio");
+            throw new IllegalArgumentException("El rando de la mision no puede estar vacio");
         }
         String r = rangoMision.trim().toUpperCase();
         if(!r.equals("D") && !r.equals("C") && !r.equals("B") && !r.equals("A") && !r.equals("S")){
