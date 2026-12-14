@@ -21,14 +21,14 @@ public abstract class Aventurero {
     private Equipo equipo;
 
     protected Aventurero(String codigo, String nombre, int nivel, int puntosVida, String afinidadElemental, LocalDate fechaReclutamiento, String estado, Equipo equipo) {
-        this.codigo = codigo;
-        this.nombre = nombre;
-        this.nivel = nivel;
-        this.puntosVida = puntosVida;
-        this.afinidadElemental = afinidadElemental;
-        this.fechaReclutamiento = fechaReclutamiento;
-        this.estado = estado;
-        this.equipo = equipo;
+        setCodigo(codigo);
+        setNombre(nombre);
+        setNivel(nivel);
+        setPuntosVida(puntosVida);
+        setAfinidadElemental(afinidadElemental);
+        setFechaReclutamiento(fechaReclutamiento);
+        setEstado(estado);
+        setEquipo(equipo);
         this.estado = ESTADO_RECLUTADO;
     }
 
@@ -60,13 +60,13 @@ public abstract class Aventurero {
             throw new IllegalArgumentException("El codigo es un campo oblligatorio");
         }
         String code = codigo.trim().toUpperCase();
-        if(!code.matches("(MER|VAN|SUP) - \\d{4}$")){
+        if(!code.matches("^(MER|VAN|SUP)-\\d{4}$")){
             throw new IllegalArgumentException("El codigo debe tener formato MER-0000, VAN-0000 o SUP-0000");
         }
         if(!code.startsWith(getPrefijo() + "-")){
             throw new IllegalArgumentException("El codigo para " + getTipo() + " debe comenzar con " + getPrefijo() + "-");
         }
-        this.codigo = codigo;
+        this.codigo = code;
     }
 
     public String getNombre() {
@@ -74,14 +74,14 @@ public abstract class Aventurero {
     }
 
     public void setNombre(String nombre) {
-        if(nombre == null){
+        if(nombre == null || nombre.isBlank()){
             throw new IllegalArgumentException("El nombre no se puede estar vacio");
         }
-        String nom = nombre.trim();
-        if(nom.length() > 40) {
+        String name = nombre.trim();
+        if(name.length() > 40) {
             throw new IllegalArgumentException("El nombre no puede superar los 40 caracteres");
         }
-        this.nombre = nombre;
+        this.nombre = name;
     }
 
     public int getNivel() {
@@ -111,7 +111,7 @@ public abstract class Aventurero {
     }
 
     public void setAfinidadElemental(String afinidadElemental) {
-        if(afinidadElemental == null){
+        if(afinidadElemental == null || afinidadElemental.isBlank()){
             throw new IllegalArgumentException("Debe seleccionar una afinidad elemental");
         }
         String afinidad = afinidadElemental.trim();

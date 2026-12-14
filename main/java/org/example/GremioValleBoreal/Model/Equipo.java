@@ -19,10 +19,10 @@ public class Equipo {
     }
 
     public Equipo(String nombre, String misionAsignada, String rangoMision, List<Aventurero> aventureros) {
-        this.nombre = nombre;
-        this.misionAsignada = misionAsignada;
-        this.rangoMision = rangoMision;
         this.aventureros = new ArrayList<>();
+        setNombre(nombre);
+        setMisionAsignada(misionAsignada);
+        setRangoMision(rangoMision);
     }
 
     public int getId() {
@@ -52,7 +52,7 @@ public class Equipo {
         if(misionAsignada == null || misionAsignada.isBlank()){
             throw new IllegalArgumentException("La mision asignada no puede estar vacio");
         }
-        this.misionAsignada = misionAsignada;
+        this.misionAsignada = misionAsignada.trim();
     }
 
     public String getRangoMision() {
@@ -60,7 +60,7 @@ public class Equipo {
     }
 
     public void setRangoMision(String rangoMision) {
-        if(nombre == null || nombre.isBlank()){
+        if(rangoMision == null || rangoMision.isBlank()){
             throw new IllegalArgumentException("El nombre del equipo no puede estar vacio");
         }
         String r = rangoMision.trim().toUpperCase();
