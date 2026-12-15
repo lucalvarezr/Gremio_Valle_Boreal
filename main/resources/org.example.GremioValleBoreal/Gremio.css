@@ -1,0 +1,111 @@
+.root {
+    -fx-background-color: #1d1b2e;
+    -fx-font-family: "Segoe UI", "Georgia", serif;
+    -fx-font-size: 13px;
+}
+
+.label {
+    -fx-text-fill: #f1e9d2;
+}
+
+.titulo-gremio {
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e0b94a;
+}
+
+.subtitulo-gremio {
+    -fx-font-size: 16px;
+    -fx-text-fill: #d9cfae;
+}
+
+.texto-ayuda {
+    -fx-text-fill: #8f89a8;
+}
+
+.menu-bar {
+    -fx-background-color: #2b2842;
+}
+
+.menu-bar .label {
+    -fx-text-fill: #f1e9d2;
+}
+
+.button {
+    -fx-background-color: #3b3566;
+    -fx-text-fill: #f1e9d2;
+    -fx-border-color: #e0b94a;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #50479a;
+}
+
+.text-field, .combo-box, .date-picker, .spinner {
+    -fx-background-color: #2b2842;
+    -fx-text-fill: #f1e9d2;
+    -fx-prompt-text-fill: #8f89a8;
+    -fx-border-color: #5a5380;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.text-field:disabled, .combo-box:disabled, .spinner:disabled {
+    -fx-opacity: 0.45;
+}
+
+.spinner .text-field, .date-picker .text-field {
+    -fx-background-color: transparent;
+    -fx-text-fill: #f1e9d2;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #f1e9d2;
+    -fx-background-color: transparent;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #2b2842;
+}
+
+.combo-box-popup .list-cell {
+    -fx-background-color: #2b2842;
+    -fx-text-fill: #f1e9d2;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #50479a;
+}
+
+.table-view {
+    -fx-background-color: #2b2842;
+    -fx-border-color: #e0b94a;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #3b3566;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #e0b94a;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-background-color: #2b2842;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #25223a;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #50479a;
+}
+
+.table-cell {
+    -fx-text-fill: #f1e9d2;
+}

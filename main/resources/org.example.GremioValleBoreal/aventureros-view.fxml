@@ -18,18 +18,19 @@
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane prefHeight="720.0" prefWidth="1180.0"
+            stylesheets="@gremio.css"
             xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="org.example.GremioValleBoreal.Controller.AventurerosController">
 
-<top>
+    <top>
         <VBox spacing="4.0">
             <padding>
                 <Insets bottom="12.0" left="18.0" right="18.0" top="12.0" />
             </padding>
             <children>
-                <Label text="Mantenedor de Aventureros — Gremio Valle Boreal" />
-                <Label text="Gestión de Mercenarios, Vanguardias y Soportes por Equipo" />
+                <Label styleClass="titulo-gremio" text="Mantenedor de Aventureros — Gremio Valle Boreal" />
+                <Label styleClass="subtitulo-gremio" text="Gestión de Mercenarios, Vanguardias y Soportes por Equipo" />
             </children>
         </VBox>
     </top>
@@ -68,10 +69,10 @@
                         <TextField fx:id="txtNombre" promptText="Nombre del aventurero" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
                         <Label text="Nivel (1-50):" GridPane.columnIndex="0" GridPane.rowIndex="3" />
-                        <Spinner fx:id="spnNivel" editable="true" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <Spinner fx:id="spnNivel" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3" />
 
                         <Label text="Puntos Vida (50-2000):" GridPane.columnIndex="0" GridPane.rowIndex="4" />
-                        <Spinner fx:id="spnVida" editable="true" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                        <Spinner fx:id="spnVida" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="4" />
 
                         <Label text="Afinidad Elemental:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
                         <ComboBox fx:id="cmbAfinidad" maxWidth="Infinity" promptText="Seleccione afinidad..." GridPane.columnIndex="1" GridPane.rowIndex="5" />
@@ -80,7 +81,12 @@
                         <DatePicker fx:id="dpFechaReclutamiento" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="6" />
 
                         <Label text="Equipo:" GridPane.columnIndex="0" GridPane.rowIndex="7" />
-                        <ComboBox fx:id="cmbEquipo" maxWidth="Infinity" promptText="Seleccione equipo..." GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                        <HBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="7">
+                            <children>
+                                <ComboBox fx:id="cmbEquipo" maxWidth="Infinity" promptText="Seleccione equipo..." HBox.hgrow="ALWAYS" />
+                                <Button fx:id="btnNuevoEquipo" text="NUEVO" />
+                            </children>
+                        </HBox>
                     </children>
                 </GridPane>
 
@@ -102,19 +108,19 @@
                     </rowConstraints>
                     <children>
                         <Label text="Ataque (Mercenario):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                        <Spinner fx:id="spnAtaque" editable="true" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <Spinner fx:id="spnAtaque" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
                         <Label text="Arma (Mercenario):" GridPane.columnIndex="0" GridPane.rowIndex="1" />
                         <ComboBox fx:id="cmbArma" maxWidth="Infinity" promptText="Seleccione arma..." GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
                         <Label text="Aguante (Vanguardia):" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                        <Spinner fx:id="spnAguante" editable="true" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <Spinner fx:id="spnAguante" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
                         <Label text="Armadura (Vanguardia):" GridPane.columnIndex="0" GridPane.rowIndex="3" />
                         <ComboBox fx:id="cmbArmadura" maxWidth="Infinity" promptText="Seleccione armadura..." GridPane.columnIndex="1" GridPane.rowIndex="3" />
 
                         <Label text="Maná (Soporte):" GridPane.columnIndex="0" GridPane.rowIndex="4" />
-                        <Spinner fx:id="spnMana" editable="true" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                        <Spinner fx:id="spnMana" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="4" />
 
                         <Label text="Enfoque (Soporte):" GridPane.columnIndex="0" GridPane.rowIndex="5" />
                         <ComboBox fx:id="cmbEnfoque" maxWidth="Infinity" promptText="Seleccione enfoque..." GridPane.columnIndex="1" GridPane.rowIndex="5" />

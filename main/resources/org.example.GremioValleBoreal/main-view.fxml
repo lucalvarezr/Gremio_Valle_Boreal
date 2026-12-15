@@ -9,6 +9,7 @@
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane prefHeight="420.0" prefWidth="680.0"
+            stylesheets="@gremio.css"
             xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="org.example.GremioValleBoreal.Controller.MainController">
