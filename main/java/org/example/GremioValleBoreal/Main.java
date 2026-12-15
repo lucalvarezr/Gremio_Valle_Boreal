@@ -6,7 +6,7 @@ public class Main {
 
     public static void main(String[] args) {
 
-        Application.launch(GremioApplication.class, args);
+        Application.launch(GremioApp.class, args);
 
     }
 

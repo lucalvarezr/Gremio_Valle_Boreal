@@ -13,9 +13,11 @@ public class GremioApp extends Application {
     public void start(Stage primaryStage) throws Exception {
 
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/GremioValleBoreal/view/main-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load();
-        stage.setTitle("Gremio Valle boreal - Inicio");
-        stage.setScene(scene);
-        stage.show();
+
+        Scene scene = new Scene(loader.load());
+        primaryStage.setTitle("Gremio Valle boreal - Inicio");
+        primaryStage.setScene(scene);
+        primaryStage.show();
     }
+
 }
