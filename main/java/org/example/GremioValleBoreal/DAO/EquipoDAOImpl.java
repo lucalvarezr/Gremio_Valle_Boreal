@@ -61,7 +61,7 @@ public class EquipoDAOImpl implements EquipoDAO{
             preparedStatement.setString(2, equipo.getMisionAsignada());
             preparedStatement.setString(3, equipo.getRangoMision());
 
-            preparedStatement.executeQuery();
+            preparedStatement.executeUpdate();
             try(ResultSet claves = preparedStatement.getGeneratedKeys()){
                 if(claves.next()) {
                     equipo.setId(claves.getInt(1));

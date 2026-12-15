@@ -45,7 +45,7 @@ public class Vanguardia extends Aventurero implements Protector{
         if (armor.equalsIgnoreCase("Ligera")) {
             this.armadura = "Ligera";
         }
-        else if (armor.equalsIgnoreCase("Hacha")) {
+        else if (armor.equalsIgnoreCase("Media")) {
             this.armadura = "Media";
         }
         else if(armor.equalsIgnoreCase("Pesada")){
@@ -68,7 +68,7 @@ public class Vanguardia extends Aventurero implements Protector{
     @Override
     public double calcularTarifaContratacion() {
         double tarifa = TARIFA_BASE + (BONO_POR_NIVEL * getNivel());
-            if("Psada".equals(armadura)) {
+            if("Pesada".equals(armadura)) {
                 tarifa = tarifa + BONO_ARMADURA_PESADA;
             }
             return tarifa;
