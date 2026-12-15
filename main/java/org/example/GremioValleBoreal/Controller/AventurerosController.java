@@ -111,6 +111,9 @@ public class AventurerosController {
         btnFiltrar.setOnAction(event -> aplicarFiltro());
         btnNuevoEquipo.setOnAction(event -> crearEquipo());
 
+        txtBuscar.textProperty().addListener((obs, anterior, actual) -> aplicarFiltro());
+        cmbFiltroTipo.valueProperty().addListener((obs, anterior, actual) -> aplicarFiltro());
+
         cargarEquipos();
         limpiarCampos();
         listarAventureros();
