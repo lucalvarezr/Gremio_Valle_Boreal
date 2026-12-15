@@ -1,12 +1,12 @@
-package com.example.gremiovalleboreal.dao;
+package org.example.GremioValleBoreal.DAO;
 
-import com.example.gremiovalleboreal.bbdd.ConexionBD;
-import com.example.gremiovalleboreal.bbdd.PersistenciaException;
-import com.example.gremiovalleboreal.model.Aventurero;
-import com.example.gremiovalleboreal.model.Equipo;
-import com.example.gremiovalleboreal.model.Mercenario;
-import com.example.gremiovalleboreal.model.Soporte;
-import com.example.gremiovalleboreal.model.Vanguardia;
+import org.example.GremioValleBoreal.bbdd.ConexionBD;
+import org.example.GremioValleBoreal.bbdd.PersistenciaException;
+import org.example.GremioValleBoreal.Model.Aventurero;
+import org.example.GremioValleBoreal.Model.Equipo;
+import org.example.GremioValleBoreal.Model.Mercenario;
+import org.example.GremioValleBoreal.Model.Soporte;
+import org.example.GremioValleBoreal.Model.Vanguardia;
 import org.example.GremioValleBoreal.DAO.AventureroDAO;
 
 import java.sql.Connection;
