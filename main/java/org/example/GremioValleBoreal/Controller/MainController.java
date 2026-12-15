@@ -27,7 +27,7 @@ public class MainController {
     private void abrirAventureros() {
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/org/example/GremioValleBoreal/view/main-view.fxml")
+                    getClass().getResource("/org.example.GremioValleBoreal/aventureros-view.fxml")
             );
             Parent root = loader.load();
 
