@@ -4,10 +4,7 @@ import org.example.GremioValleBoreal.Model.Equipo;
 import org.example.GremioValleBoreal.bbdd.ConexionBD;
 import org.example.GremioValleBoreal.bbdd.PersistenciaException;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,14 +21,7 @@ public class EquipoDAOImpl implements EquipoDAO{
             ResultSet resultSet = preparedStatement.executeQuery();
         ) {
             while(resultSet.next()) {
-                Equipo equipo = new Equipo(
-                        resultSet.getString("nombre"),
-                        resultSet.getString("mision_asignada"),
-                        resultSet.getString("rango_mision"),
-                        new ArrayList<>()
-                );
-                equipo.setId(resultSet.getInt("id"));
-                equipos.add(equipo);
+                equipos.add(mapearEquipo(resultSet));
             }
         }catch (SQLException e) {
             throw new PersistenciaException("Error al ejecutar la consulta de lectura de equipos", e);
@@ -44,26 +34,17 @@ public class EquipoDAOImpl implements EquipoDAO{
         String sql = "SELECT id, nombre, mision_asignada, rango_mision FROM equipo WHERE id = ?";
 
         try(
-
                 Connection connection = ConexionBD.obtenerConexion();
                 PreparedStatement preparedStatement = connection.prepareStatement(sql);
-
         ) {
             preparedStatement.setInt(1, id);
             try(ResultSet resultSet = preparedStatement.executeQuery()){
                 if(resultSet.next()){
-                    Equipo equipo = new Equipo(
-                            resultSet.getString("nombre"),
-                            resultSet.getString("mision_asignada"),
-                            resultSet.getString("rango_mision"),
-                            new ArrayList<>()
-                    );
-                    equipo.setId(resultSet.getInt("id"));
-                    return equipo;
+                    return mapearEquipo(resultSet);
                 }
             }
         } catch (SQLException e){
-            throw new PersistenciaException("Error al buscar el equipo por ID");
+            throw new PersistenciaException("Error al buscar el equipo por ID", e);
         }
         return null;
     }
@@ -73,18 +54,35 @@ public class EquipoDAOImpl implements EquipoDAO{
         String sql = "INSERT INTO equipo (nombre, mision_asignada, rango_mision) VALUES (?,?,?)";
 
         try (
-
                 Connection connection = ConexionBD.obtenerConexion();
-                PreparedStatement preparedStatement = connection.prepareStatement(sql);
-
+                PreparedStatement preparedStatement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
         ) {
             preparedStatement.setString(1, equipo.getNombre());
             preparedStatement.setString(2, equipo.getMisionAsignada());
             preparedStatement.setString(3, equipo.getRangoMision());
+
             preparedStatement.executeQuery();
+            try(ResultSet claves = preparedStatement.getGeneratedKeys()){
+                if(claves.next()) {
+                    equipo.setId(claves.getInt(1));
+                }
+            }
         } catch (SQLException e) {
             throw new PersistenciaException("Error al ejecutar la consulta de creacion de equipos", e);
         }
 
     }
+
+    private Equipo mapearEquipo(ResultSet resultSet) throws SQLException {
+
+        Equipo equipo = new Equipo(
+                resultSet.getString("nombre"),
+                resultSet.getString("mision_asignada"),
+                resultSet.getString("rango_mision")
+        );
+
+        equipo.setId(resultSet.getInt("id"));
+        return equipo;
+    }
+
 }
