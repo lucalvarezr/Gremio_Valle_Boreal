@@ -15,8 +15,8 @@ public class Soporte extends Aventurero implements Protector{
     private int mana;
     private String enfoque;
 
-    public Soporte(String codigo, String nombre, int nivel, int puntosVida, String afinidadElemental, LocalDate fechaReclutamiento, String estado, Equipo equipo, int mana, String enfoque) {
-        super(codigo, nombre, nivel, puntosVida, afinidadElemental, fechaReclutamiento, estado, equipo);
+    public Soporte(String codigo, String nombre, int nivel, int puntosVida, String afinidadElemental, LocalDate fechaReclutamiento, Equipo equipo, int mana, String enfoque) {
+        super(codigo, nombre, nivel, puntosVida, afinidadElemental, fechaReclutamiento, equipo);
         setIdTipo(ID_TIPO);
         setMana(mana);
         setEnfoque(enfoque);
@@ -42,17 +42,16 @@ public class Soporte extends Aventurero implements Protector{
             throw new IllegalArgumentException("Debe seleccionar un enfoque");
         }
         String focus = enfoque.trim();
-        if(!focus.equalsIgnoreCase("Daño") && !focus.equalsIgnoreCase("Curacion") && !focus.equalsIgnoreCase("Mixto")){
-            throw new IllegalArgumentException("Enfoque no valido (Daño, Curacion o Mixto)");
-        }
         if(focus.equalsIgnoreCase("Daño")){
             this.enfoque = "Daño";
-        }
-        if(focus.equalsIgnoreCase("Curacion")){
+        }else if(focus.equalsIgnoreCase("Curacion")){
             this.enfoque = "Curacion";
         }
-        else{
+        else if(focus.equalsIgnoreCase("Mixto")){
             this.enfoque = "Mixto";
+        }
+        else{
+            throw new IllegalArgumentException("Enfoque no valido (Daño, Curacion o Mixto)");
         }
 
     }

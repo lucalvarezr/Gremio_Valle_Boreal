@@ -15,8 +15,8 @@ public class Mercenario extends Aventurero{
     private int ataque;
     private String arma;
 
-    public Mercenario(String codigo, String nombre, int nivel, int puntosVida, String afinidadElemental, LocalDate fechaReclutamiento, String estado, Equipo equipo, int ataque, String arma) {
-        super(codigo, nombre, nivel, puntosVida, afinidadElemental, fechaReclutamiento, estado, equipo);
+    public Mercenario(String codigo, String nombre, int nivel, int puntosVida, String afinidadElemental, LocalDate fechaReclutamiento, Equipo equipo, int ataque, String arma) {
+        super(codigo, nombre, nivel, puntosVida, afinidadElemental, fechaReclutamiento,equipo);
         setIdTipo(ID_TIPO);
         setAtaque(ataque);
         setArma(arma);
@@ -42,26 +42,28 @@ public class Mercenario extends Aventurero{
             throw new IllegalArgumentException("Debe seleccionar un arma");
         }
         String weapon = arma.trim();
-        if(!weapon.equalsIgnoreCase("Espada grande") && !weapon.equalsIgnoreCase("Pistola") && !weapon.equalsIgnoreCase("Hacha")){
-            throw new IllegalArgumentException("Arma no valida (Espada grande, Pistola o Hacha)");
-        }
         if(weapon.equalsIgnoreCase("Espada grande")){
             this.arma = "Espada grande";
-        }else if(weapon.equalsIgnoreCase("Pistola")){
+        }
+        else if(weapon.equalsIgnoreCase("Pistola")){
             this.arma = "Pistola";
-        }else{
+        }
+        else if(weapon.equalsIgnoreCase("Hacha")){
             this.arma = "Hacha";
+        }
+        else{
+            throw new IllegalArgumentException("Arma no valida (Espada grande, Pistola o Hacha)");
         }
     }
 
     @Override
     public String getTipo() {
-        return "";
+        return TIPO;
     }
 
     @Override
     public String getPrefijo() {
-        return "";
+        return PREFIJO;
     }
 
     @Override

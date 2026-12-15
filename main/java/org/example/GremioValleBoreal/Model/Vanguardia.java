@@ -15,8 +15,8 @@ public class Vanguardia extends Aventurero implements Protector{
     private int aguante;
     private String armadura;
 
-    public Vanguardia(String codigo, String nombre, int nivel, int puntosVida, String afinidadElemental, LocalDate fechaReclutamiento, String estado, Equipo equipo, int aguante, String armadura) {
-        super(codigo, nombre, nivel, puntosVida, afinidadElemental, fechaReclutamiento, estado, equipo);
+    public Vanguardia(String codigo, String nombre, int nivel, int puntosVida, String afinidadElemental, LocalDate fechaReclutamiento, Equipo equipo, int aguante, String armadura) {
+        super(codigo, nombre, nivel, puntosVida, afinidadElemental, fechaReclutamiento, equipo);
         setIdTipo(ID_TIPO);
         setAguante(aguante);
         setArmadura(armadura);
@@ -42,15 +42,17 @@ public class Vanguardia extends Aventurero implements Protector{
             throw new IllegalArgumentException("Debe seleccionar un armadura");
         }
         String armor = armadura.trim();
-        if (!armor.equalsIgnoreCase("Ligera") && !armor.equalsIgnoreCase("Media") && !armor.equalsIgnoreCase("Pesada")) {
-            throw new IllegalArgumentException("Armadura no valida (Ligera, Media o Pesada)");
-        }
         if (armor.equalsIgnoreCase("Ligera")) {
             this.armadura = "Ligera";
-        } else if (armor.equalsIgnoreCase("Hacha")) {
+        }
+        else if (armor.equalsIgnoreCase("Hacha")) {
             this.armadura = "Media";
-        } else {
+        }
+        else if(armor.equalsIgnoreCase("Pesada")){
             this.armadura = "Pesada";
+        }
+        else{
+            throw new IllegalArgumentException("Armadura no valida (Ligera, Media o Pesada)");
         }
     }
     @Override
@@ -76,6 +78,6 @@ public class Vanguardia extends Aventurero implements Protector{
     public String protegerAliado(Aventurero aliado) {
         int escudo = aguante * 2 + getNivel() * 5;
         String nombreAliado = (aliado != null) ? aliado.getNombre() : "aliado";
-        return getNombre() + "protege a " + nombreAliado + "(" + escudo + " escudo por aguante)";
+        return getNombre() + " protege a " + nombreAliado + " (" + escudo + " escudo por aguante)";
     }
 }

@@ -2,11 +2,10 @@ package org.example.GremioValleBoreal.Model;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 public class Equipo {
 
-    public static final int MaxAventureros = 4;
+    public static final int MAX_AVENTUREROS = 4;
 
     private int id;
     private String nombre;
@@ -14,12 +13,12 @@ public class Equipo {
     private String rangoMision;
     private List<Aventurero> aventureros;
 
-    public Equipo(List<Aventurero> aventureros) {
+    public Equipo() {
         this.aventureros = new ArrayList<>();
     }
 
-    public Equipo(String nombre, String misionAsignada, String rangoMision, List<Aventurero> aventureros) {
-        this.aventureros = new ArrayList<>();
+    public Equipo(String nombre, String misionAsignada, String rangoMision){
+        this();
         setNombre(nombre);
         setMisionAsignada(misionAsignada);
         setRangoMision(rangoMision);
@@ -80,6 +79,6 @@ public class Equipo {
 
     @Override
     public String toString() {
-        return nombre + "("+ rangoMision +")";
+        return nombre + " (" + rangoMision + ")";
     }
 }
