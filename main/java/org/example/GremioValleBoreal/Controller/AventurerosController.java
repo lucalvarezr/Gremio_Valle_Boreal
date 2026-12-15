@@ -49,7 +49,7 @@ public class AventurerosController {
     private DatePicker dpFechaReclutamiento;
 
     @FXML
-    private Button btnCrear, btnEditar, btnAvanzarEstado, btnEliminar, btnLimpiar, btnFiltrar;
+    private Button btnCrear, btnEditar, btnAvanzarEstado, btnEliminar, btnLimpiar, btnFiltrar, btnNuevoEquipo;
 
     @FXML
     private Label lblMensaje;
@@ -109,6 +109,7 @@ public class AventurerosController {
         btnEliminar.setOnAction(event -> eliminarAventurero());
         btnLimpiar.setOnAction(event -> limpiarCampos());
         btnFiltrar.setOnAction(event -> aplicarFiltro());
+        btnNuevoEquipo.setOnAction(event -> crearEquipo());
 
         cargarEquipos();
         limpiarCampos();
