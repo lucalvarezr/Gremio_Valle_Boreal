@@ -1,5 +1,7 @@
 package org.example.GremioValleBoreal.Controller;
 
+import javafx.scene.control.*;
+import javafx.scene.layout.GridPane;
 import org.example.GremioValleBoreal.bbdd.PersistenciaException;
 import org.example.GremioValleBoreal.DAO.AventureroDAO;
 import org.example.GremioValleBoreal.DAO.AventureroDAOImpl;
@@ -14,18 +16,6 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Control;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.Label;
-import javafx.scene.control.Spinner;
-import javafx.scene.control.SpinnerValueFactory;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.time.LocalDate;
@@ -133,6 +123,46 @@ public class AventurerosController {
             cmbEquipo.setItems(FXCollections.observableArrayList(equipos));
         } catch (PersistenciaException e) {
             mostrarError("Error al cargar equipos: " + e.getMessage());
+        }
+    }
+
+    private void crearEquipo() {
+        Dialog<ButtonType> dialogo = new Dialog<>();
+        dialogo.setTitle("Nuevo equipo");
+        dialogo.setHeaderText("Registrar un equipo nuevo");
+        dialogo.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+        TextField txtNombreEquipo = new TextField();
+        TextField txtMision = new TextField();
+        ComboBox<String> cmbRango = new ComboBox<>();
+        cmbRango.getItems().addAll("D", "C", "B", "A", "S");
+
+        GridPane grilla = new GridPane();
+        grilla.setHgap(10);
+        grilla.setVgap(10);
+        grilla.addRow(0, new Label("Nombre:"), txtNombreEquipo);
+        grilla.addRow(1, new Label("Misión asignada:"), txtMision);
+        grilla.addRow(2, new Label("Rango (D a S):"), cmbRango);
+        dialogo.getDialogPane().setContent(grilla);
+
+        Optional<ButtonType> respuesta = dialogo.showAndWait();
+        if (respuesta.isEmpty() || respuesta.get() != ButtonType.OK) {
+            return;
+        }
+
+        try {
+            Equipo nuevo = new Equipo(txtNombreEquipo.getText(), txtMision.getText(), cmbRango.getValue());
+            equipoDAO.insertar(nuevo);       // INSERT en MySQL (deja el id generado en "nuevo")
+            cargarEquipos();                 // se vuelve a leer el ComboBox
+            for (Equipo eq : cmbEquipo.getItems()) {
+                if (eq.getId() == nuevo.getId()) {
+                    cmbEquipo.setValue(eq);
+                    break;
+                }
+            }
+            mostrarExito("Equipo " + nuevo.getNombre() + " registrado correctamente.");
+        } catch (PersistenciaException | IllegalArgumentException e) {
+            mostrarError(e.getMessage());
         }
     }
 
