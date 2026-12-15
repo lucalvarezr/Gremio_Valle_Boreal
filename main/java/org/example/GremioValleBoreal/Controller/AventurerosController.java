@@ -85,7 +85,7 @@ public class AventurerosController {
         cmbAfinidad.getItems().addAll("Fuego", "Agua", "Planta", "Rayo", "Neutro");
         cmbArma.getItems().addAll("Espada grande", "Pistola", "Hacha");
         cmbArmadura.getItems().addAll("Ligera", "Media", "Pesada");
-        cmbEnfoque.getItems().addAll("Daño", "Curación", "Mixto");
+        cmbEnfoque.getItems().addAll("Daño", "Curacion", "Mixto");
 
         spnNivel.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 50, 1));
         spnVida.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(50, 2000, 100));
