@@ -20,14 +20,13 @@ public abstract class Aventurero {
     private String estado;
     private Equipo equipo;
 
-    protected Aventurero(String codigo, String nombre, int nivel, int puntosVida, String afinidadElemental, LocalDate fechaReclutamiento, String estado, Equipo equipo) {
+    protected Aventurero(String codigo, String nombre, int nivel, int puntosVida, String afinidadElemental, LocalDate fechaReclutamiento, Equipo equipo) {
         setCodigo(codigo);
         setNombre(nombre);
         setNivel(nivel);
         setPuntosVida(puntosVida);
         setAfinidadElemental(afinidadElemental);
         setFechaReclutamiento(fechaReclutamiento);
-        setEstado(estado);
         setEquipo(equipo);
         this.estado = ESTADO_RECLUTADO;
     }
