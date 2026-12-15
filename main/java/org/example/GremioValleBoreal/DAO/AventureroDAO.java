@@ -3,7 +3,6 @@ package org.example.GremioValleBoreal.DAO;
 import org.example.GremioValleBoreal.Model.Aventurero;
 import org.example.GremioValleBoreal.bbdd.PersistenciaException;
 
-import java.lang.classfile.ClassFile;
 import java.util.List;
 
 public interface AventureroDAO {
